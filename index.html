@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite do Ian, 3 anos</title>
+<meta name="claude:search" content="Convite de aniversário animado em vídeo para os 3 anos do Ian, com tema de carrinhos de corrida em aquarela. A pessoa assiste ao vídeo e toca nos ícones Localização e Confirmação de Presença para abrir o mapa ou o WhatsApp. Visual infantil, vertical, em tons de papel, azul, laranja e verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma coluna; o vídeo 9:16 é dimensionado para caber na tela junto com os dois botões de ação. */
+:root{
+  --paper:#fbf3e1; --ink:#1f3350; --muted:#55657c;
+  --blue:#2a6db5; --green:#2f7a2a; --orange:#f08c2a; --sun:#f7c53a;
+  --font-display:"Fredoka","Baloo 2",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --w:min(100vw, calc((100vh - 150px) * 9 / 16));
+  color-scheme:light;
+}
+@supports (height:100dvh){ :root{ --w:min(100vw, calc((100dvh - 150px) * 9 / 16)); } }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body)}
+body{min-height:100%;display:flex;justify-content:center}
+.stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 0 22px}
+.player{position:relative;width:var(--w);aspect-ratio:9/16;background:var(--paper);overflow:hidden;box-shadow:0 10px 30px rgba(31,51,80,.18)}
+@media (min-width:560px){ .stage{padding-top:14px} .player{border-radius:20px} }
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Áreas clicáveis sobre os ícones do vídeo (aparecem só durante a cena do convite) */
+.hot{position:absolute;display:block;border-radius:20px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s;z-index:3;-webkit-tap-highlight-color:transparent}
+.hot.on{visibility:visible;opacity:1;transition-delay:0s}
+.hot::after{content:"";position:absolute;inset:-4px;border-radius:24px;border:3px solid var(--orange);animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(.94);opacity:.95}100%{transform:scale(1.12);opacity:0}}
+.hot-rsvp{left:31.5%;top:51.6%;width:17.2%;height:12.4%}
+.hot-loc{left:51.1%;top:51.6%;width:17.2%;height:12.4%}
+
+/* Tela inicial */
+.start{position:absolute;inset:0;z-index:5;border:0;padding:0;cursor:pointer;background:center/cover no-repeat url("poster.jpg");display:flex;align-items:flex-end;justify-content:center;padding-bottom:12%}
+.start span{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:var(--ink);font:600 20px/1 var(--font-display);padding:16px 26px;border-radius:999px;box-shadow:0 6px 0 rgba(31,51,80,.9),0 12px 24px rgba(31,51,80,.25)}
+.start svg{width:22px;height:22px}
+.player.started .start{display:none}
+
+/* Controles pequenos */
+.mini{position:absolute;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgba(251,243,225,.92);color:var(--ink);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(31,51,80,.25)}
+.mini svg{width:22px;height:22px}
+.player.started .mini{display:flex}
+.mute{top:12px;right:12px}
+.resume{right:12px;bottom:18px}
+.player.playing .resume,.player.ended .resume{display:none}
+.mute .off{display:none}
+.player.muted .mute .on{display:none}
+.player.muted .mute .off{display:block}
+
+.bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(31,51,80,.12);z-index:4;pointer-events:none}
+.bar i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+
+/* Final do vídeo */
+.end{position:absolute;inset:0;z-index:6;background:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.player.ended .end{display:flex}
+.end h2{margin:0;font:600 clamp(30px,9vw,44px)/1.05 var(--font-display);text-wrap:balance}
+.end p{margin:0 0 10px;font-size:18px;font-weight:700;color:var(--muted)}
+.end .btn{width:100%;max-width:300px}
+.again{background:none;border:0;color:var(--ink);font:700 16px var(--font-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px}
+
+/* Botões de ação */
+.actions{width:min(100%,var(--w));display:flex;gap:10px;padding:0 14px}
+.btn{flex:1;min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;color:#fff;text-decoration:none;font:600 17px/1.1 var(--font-display);padding:10px 12px;text-align:center}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-loc{background:var(--blue)}
+.btn-rsvp{background:var(--green)}
+.where{margin:0;padding:0 18px;font-size:14px;line-height:1.4;color:var(--muted);text-align:center;max-width:var(--w)}
+.where strong{color:var(--ink)}
+@media (max-width:360px){ .btn{font-size:15px} }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="player" id="player">
+    <video id="v" src="convite_ian_animado.mp4" poster="poster.jpg" playsinline preload="auto" aria-label="Convite animado do aniversário de 3 anos do Ian"></video>
+
+    <a class="hot hot-rsvp" id="hotRsvp" data-rsvp href="https://wa.me/" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <a class="hot hot-loc" id="hotLoc" data-map href="https://www.google.com/maps/place/A+F%C3%A1brica+-+Rua+Mariz+e+Barros,+397+-+Icara%C3%AD,+Niter%C3%B3i+-+RJ,+24220-120/@-22.9038308,-43.1022973,15z/data=!4m6!3m5!1s0x9983af870d1ca9:0x32d6eedfed7e8e8a!8m2!3d-22.9038308!4d-43.1022973!16s%2Fg%2F11h7snjzy1" target="_blank" rel="noopener" aria-label="Abrir a localização no Google Maps"></a>
+
+    <button class="start" id="start" type="button" aria-label="Assistir ao convite com som">
+      <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Toque para assistir</span>
+    </button>
+
+    <button class="mini mute" id="mute" type="button" aria-label="Ligar ou desligar o som">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>
+        <g class="on"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></g>
+        <g class="off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>
+      </svg>
+    </button>
+    <button class="mini resume" id="resume" type="button" aria-label="Continuar o vídeo">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+
+    <div class="end" id="end">
+      <h2>Ian faz 3 anos</h2>
+      <p>28 de fevereiro, 12h</p>
+      <a class="btn btn-loc" data-map href="https://www.google.com/maps/place/A+F%C3%A1brica+-+Rua+Mariz+e+Barros,+397+-+Icara%C3%AD,+Niter%C3%B3i+-+RJ,+24220-120/@-22.9038308,-43.1022973,15z/data=!4m6!3m5!1s0x9983af870d1ca9:0x32d6eedfed7e8e8a!8m2!3d-22.9038308!4d-43.1022973!16s%2Fg%2F11h7snjzy1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Ver localização
+      </a>
+      <a class="btn btn-rsvp" data-rsvp href="https://wa.me/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        Confirmar presença
+      </a>
+      <button class="again" id="again" type="button">Assistir de novo</button>
+    </div>
+  </div>
+
+  <nav class="actions" aria-label="Informações do convite">
+    <a class="btn btn-loc" data-map href="https://www.google.com/maps/place/A+F%C3%A1brica+-+Rua+Mariz+e+Barros,+397+-+Icara%C3%AD,+Niter%C3%B3i+-+RJ,+24220-120/@-22.9038308,-43.1022973,15z/data=!4m6!3m5!1s0x9983af870d1ca9:0x32d6eedfed7e8e8a!8m2!3d-22.9038308!4d-43.1022973!16s%2Fg%2F11h7snjzy1" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Localização
+    </a>
+    <a class="btn btn-rsvp" data-rsvp href="https://wa.me/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+      Confirmar presença
+    </a>
+  </nav>
+  <p class="where"><strong>A Fábrica</strong> · Rua Mariz e Barros, 397, Icaraí, Niterói</p>
+</main>
+
+<script>
+(function(){
+  // Número que recebe as confirmações, com país e DDD, só dígitos. Exemplo: "5521999999999".
+  // Vazio: o WhatsApp abre a mensagem pronta e a pessoa escolhe para quem enviar.
+  var WHATSAPP_NUMBER = "5521982961663";
+  var RSVP_TEXT = "Oi! Confirmo presença no aniversário de 3 anos do Ian (28/02, 12h). Nome: ";
+  // Janela do vídeo em que o convite está inteiro na tela, em segundos.
+  var HOT_FROM = 6.3, HOT_TO = 12.5;
+
+  var player = document.getElementById('player');
+  var v = document.getElementById('v');
+  var prog = document.getElementById('prog');
+  var hots = [document.getElementById('hotRsvp'), document.getElementById('hotLoc')];
+  var raf = 0;
+
+  var rsvp = 'https://wa.me/' + WHATSAPP_NUMBER.replace(/\D/g, '') + '?text=' + encodeURIComponent(RSVP_TEXT);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rsvp]'), function(a){ a.href = rsvp; });
+
+  function sync(){
+    var t = v.currentTime, d = v.duration || 18.6;
+    var on = !v.ended && t >= HOT_FROM && t <= HOT_TO;
+    hots.forEach(function(h){ h.classList.toggle('on', on); });
+    prog.style.transform = 'scaleX(' + Math.min(1, t / d) + ')';
+    raf = (!v.paused && !v.ended) ? requestAnimationFrame(sync) : 0;
+  }
+  function kick(){ if(!raf){ raf = requestAnimationFrame(sync); } }
+
+  function play(withSound){
+    v.muted = !withSound;
+    var p = v.play();
+    if(p && p.catch){ p.catch(function(){ v.muted = true; v.play().catch(function(){}); }); }
+  }
+  function setMutedClass(){ player.classList.toggle('muted', v.muted); }
+
+  v.addEventListener('play', function(){ player.classList.add('started','playing'); player.classList.remove('ended'); setMutedClass(); kick(); });
+  v.addEventListener('pause', function(){ player.classList.remove('playing'); sync(); });
+  v.addEventListener('ended', function(){ player.classList.remove('playing'); player.classList.add('ended'); sync(); });
+  v.addEventListener('seeked', sync);
+  v.addEventListener('volumechange', setMutedClass);
+
+  document.getElementById('start').addEventListener('click', function(){ play(true); });
+  document.getElementById('resume').addEventListener('click', function(){ play(!v.muted); });
+  document.getElementById('again').addEventListener('click', function(){ v.currentTime = 0; play(true); });
+  document.getElementById('mute').addEventListener('click', function(){ v.muted = !v.muted; });
+  v.addEventListener('click', function(){ if(!v.paused && !v.ended){ v.pause(); } });
+})();
+</script>
+</body>
+</html>
